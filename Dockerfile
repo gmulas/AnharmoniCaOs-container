@@ -1,7 +1,7 @@
 # AnharmoniCaOs in a container, built from the public release tarball.
 #
-#   docker build -t anharmonicaos:2026.11.6 .
-#   docker run --rm anharmonicaos:2026.11.6 anh-selftest
+#   docker build -t anharmonicaos:2026.11.7 .
+#   docker run --rm anharmonicaos:2026.11.7 anh-selftest
 #
 # Everything is built from public sources: Debian packages (MPI, 64-bit
 # BLAS/LAPACK/ScaLAPACK, GSL, PARI, Python), PETSc, SLEPc and ELPA from
@@ -15,8 +15,8 @@
 ARG DEBIAN=trixie
 
 FROM debian:${DEBIAN}-slim AS build
-ARG ANH_VERSION=2026.11.6
-ARG ANH_SHA256=30085fdb22857d36ea6636e9453d0691aded078a714b2035a08dca4619988889
+ARG ANH_VERSION=2026.11.7
+ARG ANH_SHA256=624d7dd54ed634fc21e96bc98dbe5a2236e835f84fa526b5d89b7bc1ec6e0d2d
 # Where to get the release tarball; its SHA256 is checked whatever the
 # source. For a local test before the upload, serve the tarball with
 # "python3 -m http.server" and build with --network=host
@@ -115,10 +115,13 @@ RUN curl -fsSL -o anh.tar.gz "${ANH_URL}" \
  && make -j${JOBS} && make install \
  && mkdir -p /opt/anharmonicaos/share/anharmonicaos \
  && cp -r tools doc/manual/examples README.md NEWS.md COPYING AUTHORS /opt/anharmonicaos/share/anharmonicaos/ \
+ && chmod 755 /opt/anharmonicaos/share/anharmonicaos/tools/anh_assign.py \
+      /opt/anharmonicaos/share/anharmonicaos/tools/anh_fd_pyscf.py \
+      /opt/anharmonicaos/share/anharmonicaos/tools/anh_ffcompare.py \
  && cd .. && rm -rf AnharmoniCaOs-${ANH_VERSION}
 
 FROM debian:${DEBIAN}-slim
-ARG ANH_VERSION=2026.11.6
+ARG ANH_VERSION=2026.11.7
 LABEL org.opencontainers.image.title="AnharmoniCaOs" \
       org.opencontainers.image.version="${ANH_VERSION}" \
       org.opencontainers.image.description="Anharmonic IR spectra of large molecules (PAHs), including hot bands" \
