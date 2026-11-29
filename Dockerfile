@@ -115,9 +115,7 @@ RUN curl -fsSL -o anh.tar.gz "${ANH_URL}" \
  && make -j${JOBS} && make install \
  && mkdir -p /opt/anharmonicaos/share/anharmonicaos \
  && cp -r tools doc/manual/examples README.md NEWS.md COPYING AUTHORS /opt/anharmonicaos/share/anharmonicaos/ \
- && chmod 755 /opt/anharmonicaos/share/anharmonicaos/tools/anh_assign.py \
-      /opt/anharmonicaos/share/anharmonicaos/tools/anh_fd_pyscf.py \
-      /opt/anharmonicaos/share/anharmonicaos/tools/anh_ffcompare.py \
+ && cp src/version.h /opt/anharmonicaos/share/anharmonicaos/tools/ \
  && cd .. && rm -rf AnharmoniCaOs-${ANH_VERSION}
 
 FROM debian:${DEBIAN}-slim
